@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPA Gaya dan Hk Newton - MGMP IPA | SMP 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Rajdhani & Orbitron untuk nuansa Gaming/MLBB -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Gaming -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Pengaturan Font Global */
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+            transition: background 0.8s ease-in-out;
+        }
+
+        .font-gaming {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Tema Latar Belakang Berbeda per Slide/Level */
+        .theme-login {
+            background: radial-gradient(circle at top center, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+        }
+        .theme-level-1 {
+            background: radial-gradient(circle at top right, #0891b2 0%, #0e7490 25%, #0f172a 75%, #020617 100%);
+        }
+        .theme-level-2 {
+            background: radial-gradient(circle at top left, #9333ea 0%, #581c87 35%, #1e1b4b 75%, #09090b 100%);
+        }
+        .theme-level-3 {
+            background: radial-gradient(circle at center, #991b1b 0%, #450a0a 45%, #1c1917 85%, #000000 100%);
+        }
+        .theme-end {
+            background: radial-gradient(circle at top center, #065f46 0%, #064e3b 40%, #0f172a 85%, #020617 100%);
+        }
+
+        /* Sudut Berpotongan / Beveled ala Mobile Legends */
+        .ml-panel {
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(56, 189, 248, 0.15);
+        }
+
+        .ml-panel-gold {
+            clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Tombol Utama MLBB */
+        .ml-btn-gold {
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            background: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #fde047 100%);
+            color: #0f172a;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+        .ml-btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 25px rgba(253, 224, 71, 0.85);
+            filter: brightness(1.1);
+        }
+        .ml-btn-gold:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .ml-btn-blue {
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            background: linear-gradient(90deg, #0284c7 0%, #06b6d4 50%, #38bdf8 100%);
+            color: #020617;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.45);
+        }
+        .ml-btn-blue:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+        }
+        .ml-btn-blue:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            filter: grayscale(0.7);
+        }
+
+        /* Opsi Jawaban */
+        .ml-option {
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            transition: all 0.2s ease;
+        }
+        .ml-option:hover:not(.option-disabled) {
+            background: rgba(14, 165, 233, 0.25);
+            border-color: #38bdf8;
+            transform: translateX(4px);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+        }
+        .ml-option.option-correct {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.4), rgba(5, 150, 105, 0.25));
+            border-color: #34d399;
+            box-shadow: 0 0 18px rgba(52, 211, 153, 0.6);
+        }
+        .ml-option.option-wrong {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.45), rgba(185, 28, 28, 0.3));
+            border-color: #f87171;
+            box-shadow: 0 0 18px rgba(248, 113, 113, 0.6);
+        }
+
+        /* Input Styling */
+        .ml-input {
+            background: rgba(2, 6, 23, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: all 0.25s ease;
+        }
+        .ml-input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Grid Dekoratif di Latar Belakang */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Animasi Transisi Slide */
+        .fade-in {
+            animation: fadeInSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animasi Pulse Timer Kritis */
+        .timer-danger {
+            animation: pulseRed 0.7s infinite alternate;
+            color: #f87171 !important;
+            border-color: #ef4444 !important;
+        }
+        @keyframes pulseRed {
+            from { box-shadow: 0 0 6px rgba(239, 68, 68, 0.4); }
+            to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.95); transform: scale(1.04); }
+        }
+    </style>
+</head>
+<body class="theme-login text-slate-100 min-h-screen flex flex-col justify-between relative">
+
+    <!-- Lapisan Grid Halus -->
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+
+    <!-- HEADER TETAP: Wajib tampil di semua halaman/slide -->
+    <header class="relative z-20 w-full px-4 sm:px-6 pt-3 pb-2 flex items-center justify-between border-b border-amber-500/20 bg-slate-950/40 backdrop-blur-md">
+        <!-- Kiri Atas: MGMP IPA -->
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/30">
+                <i class="fas fa-atom text-sm"></i>
+            </div>
+            <span class="font-gaming text-xs sm:text-sm md:text-base font-bold tracking-wider text-amber-400 drop-shadow">
+                MGMP IPA
+            </span>
+        </div>
+
+        <!-- Tengah Atas: IPA Gaya dan Hk Newton -->
+        <div class="text-center px-2">
+            <h1 class="font-gaming text-sm sm:text-lg md:text-xl font-black tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-amber-200 to-cyan-300 drop-shadow-[0_0_10px_rgba(56,189,248,0.5)]">
+                IPA Gaya dan Hk Newton
+            </h1>
+        </div>
+
+        <!-- Kanan Atas: Info Pemain (muncul saat sudah login) -->
+        <div id="header-player-info" class="hidden sm:flex items-center space-x-2 text-xs font-semibold text-cyan-300 bg-slate-900/70 px-3 py-1 rounded border border-cyan-500/30">
+            <i class="fas fa-user-astronaut text-amber-400"></i>
+            <span id="hdr-name">-</span>
+            <span class="text-slate-500">|</span>
+            <span id="hdr-class" class="text-amber-300">-</span>
+        </div>
+        <!-- Spacer untuk menjaga judul tetap di tengah pada HP -->
+        <div id="header-spacer" class="w-12 sm:hidden"></div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-3 sm:p-6">
+
+        <!-- 1. LAYAR LOGIN (MENU AWAL) -->
+        <section id="screen-login" class="w-full max-w-md fade-in">
+            <div class="ml-panel-gold p-6 sm:p-8 relative overflow-hidden">
+                <!-- Aksen Sudut Atas -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
+                
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-16 h-16 mb-3 rounded-full bg-gradient-to-b from-cyan-400 to-blue-700 p-0.5 shadow-[0_0_20px_rgba(56,189,248,0.5)]">
+                        <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shield-halved text-2xl text-amber-400"></i>
+                        </div>
+                    </div>
+                    <h2 class="font-gaming text-2xl font-bold text-white tracking-wider">LOGIN ARENA</h2>
+                    <p class="text-cyan-300 text-sm mt-1">Masukkan identitas siswa untuk memulai misi!</p>
+                </div>
+
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="input-user" class="block text-xs font-gaming uppercase tracking-wider text-amber-400 mb-1.5">
+                            <i class="fas fa-user mr-1"></i> User (Nama Siswa)
+                        </label>
+                        <input type="text" id="input-user" placeholder="Contoh: Budi Santoso" 
+                            class="ml-input w-full px-4 py-3 text-white placeholder-slate-400 text-base font-medium">
+                    </div>
+
+                    <div>
+                        <label for="input-password" class="block text-xs font-gaming uppercase tracking-wider text-amber-400 mb-1.5">
+                            <i class="fas fa-graduation-cap mr-1"></i> Password (Kelas)
+                        </label>
+                        <input type="text" id="input-password" placeholder="Contoh: VIII-A" 
+                            class="ml-input w-full px-4 py-3 text-white placeholder-slate-400 text-base font-medium">
+                    </div>
+
+                    <!-- Pesan Error Validasi -->
+                    <p id="login-error" class="hidden text-center text-red-400 text-sm font-semibold bg-red-950/50 border border-red-500/40 py-2 rounded">
+                        <i class="fas fa-exclamation-triangle mr-1"></i> Nama dan Kelas wajib diisi!
+                    </p>
+
+                    <button type="submit" class="ml-btn-gold w-full py-3.5 mt-2 font-gaming font-black text-lg tracking-widest uppercase cursor-pointer flex items-center justify-center space-x-2">
+                        <i class="fas fa-play"></i>
+                        <span>START GAME</span>
+                    </button>
+                </form>
+
+                <!-- Info Singkat Level -->
+                <div class="mt-6 pt-4 border-t border-slate-700/70 grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-cyan-950/50 p-2 rounded border border-cyan-500/30">
+                        <div class="font-gaming text-cyan-400 font-bold">LVL 1</div>
+                        <div class="text-slate-300">15 Soal</div>
+                        <div class="text-amber-300">30 dtk</div>
+                    </div>
+                    <div class="bg-purple-950/50 p-2 rounded border border-purple-500/30">
+                        <div class="font-gaming text-purple-400 font-bold">LVL 2</div>
+                        <div class="text-slate-300">5 Soal</div>
+                        <div class="text-amber-300">25 dtk</div>
+                    </div>
+                    <div class="bg-red-950/50 p-2 rounded border border-red-500/30">
+                        <div class="font-gaming text-red-400 font-bold">LVL 3</div>
+                        <div class="text-slate-300">5 Soal</div>
+                        <div class="text-amber-300">20 dtk</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR PERMAINAN (QUIZ ARENA) -->
+        <section id="screen-quiz" class="hidden w-full max-w-3xl fade-in">
+            <!-- Bar Info Level, Progres, dan Timer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center space-x-3">
+                    <span id="badge-level" class="font-gaming text-xs sm:text-sm font-bold px-3 py-1.5 rounded bg-cyan-500/20 border border-cyan-400 text-cyan-300 uppercase tracking-wider shadow">
+                        LEVEL 1: CERPEN IPA
+                    </span>
+                    <span id="badge-progress" class="font-gaming text-xs sm:text-sm font-semibold text-amber-300 bg-slate-900/80 px-3 py-1.5 rounded border border-amber-500/40">
+                        SOAL 1 / 15
+                    </span>
+                </div>
+
+                <!-- Timer -->
+                <div id="timer-box" class="flex items-center space-x-2 font-gaming text-lg sm:text-xl font-black px-4 py-1 rounded bg-slate-900/90 border-2 border-amber-400 text-amber-300 shadow-lg">
+                    <i class="fas fa-stopwatch text-sm"></i>
+                    <span id="timer-text">30</span>
+                    <span class="text-xs font-normal text-slate-300">dtk</span>
+                </div>
+            </div>
+
+            <!-- Bar Progres Visual -->
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4 border border-slate-700">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-yellow-300 transition-all duration-300" style="width: 6.6%"></div>
+            </div>
+
+            <!-- Kartu Soal -->
+            <div class="ml-panel p-5 sm:p-7">
+                <!-- Label Teks / Cerpen jika ada -->
+                <div id="question-story-container" class="hidden mb-4 p-3.5 rounded bg-slate-950/60 border-l-4 border-cyan-400 text-slate-200 text-sm sm:text-base leading-relaxed italic">
+                    <span class="font-gaming text-xs text-cyan-400 not-italic block mb-1 uppercase tracking-wider">
+                        <i class="fas fa-book-open mr-1"></i> Bacaan / Kasus
+                    </span>
+                    <p id="question-story"></p>
+                </div>
+
+                <!-- Pertanyaan -->
+                <h3 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug mb-5">
+                    Memuat pertanyaan...
+                </h3>
+
+                <!-- 5 Opsi Jawaban (A - E) -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Opsi di-generate lewat JS -->
+                </div>
+
+                <!-- Tombol Navigasi BACK & NEXT -->
+                <div class="mt-6 pt-4 border-t border-slate-700/70 flex items-center justify-between gap-4">
+                    <button id="btn-back" class="ml-btn-blue px-5 sm:px-7 py-2.5 font-gaming text-sm sm:text-base font-bold uppercase tracking-wider flex items-center space-x-2 cursor-pointer">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>BACK</span>
+                    </button>
+
+                    <div id="status-answered" class="text-xs sm:text-sm font-semibold text-center text-slate-400">
+                        Pilih jawaban terbaikmu!
+                    </div>
+
+                    <button id="btn-next" class="ml-btn-blue px-5 sm:px-7 py-2.5 font-gaming text-sm sm:text-base font-bold uppercase tracking-wider flex items-center space-x-2 cursor-pointer">
+                        <span>NEXT</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR APRESIASI (SELESAI LEVEL / AKHIR GAME) -->
+        <section id="screen-result" class="hidden w-full max-w-lg fade-in">
+            <div class="ml-panel-gold p-6 sm:p-8 text-center relative overflow-hidden">
+                <div class="inline-flex items-center justify-center w-20 h-20 mb-3 rounded-full bg-gradient-to-b from-amber-300 to-amber-600 p-1 shadow-[0_0_30px_rgba(251,191,36,0.6)]">
+                    <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center">
+                        <i id="result-icon" class="fas fa-trophy text-4xl text-amber-400"></i>
+                    </div>
+                </div>
+
+                <h2 id="result-title" class="font-gaming text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 uppercase tracking-wider">
+                    VICTORY!
+                </h2>
+                <p id="result-subtitle" class="text-cyan-300 font-semibold text-sm sm:text-base mt-1">
+                    Kamu berhasil menaklukkan Level 1!
+                </p>
+
+                <!-- Data Pemain -->
+                <div class="mt-5 grid grid-cols-2 gap-3 text-left bg-slate-900/80 p-3.5 rounded border border-slate-700">
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-gaming">Nama Pemain</div>
+                        <div id="res-name" class="text-white font-bold text-base truncate">-</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-gaming">Kelas</div>
+                        <div id="res-class" class="text-amber-300 font-bold text-base truncate">-</div>
+                    </div>
+                </div>
+
+                <!-- Statistik & Skor Akhir (1 - 100) -->
+                <div class="mt-4 flex items-center justify-around bg-slate-950/70 p-4 rounded border border-amber-500/30">
+                    <div>
+                        <div class="text-xs font-gaming uppercase text-slate-400">Soal Benar</div>
+                        <div id="res-correct" class="font-gaming text-2xl font-bold text-emerald-400">15 / 15</div>
+                    </div>
+                    <div class="h-12 w-px bg-slate-700"></div>
+                    <div>
+                        <div class="text-xs font-gaming uppercase text-slate-400">Skor Akhir</div>
+                        <div id="res-score" class="font-gaming text-4xl font-black text-amber-400 drop-shadow">100</div>
+                    </div>
+                </div>
+
+                <!-- Pesan Apresiasi & Motivasi -->
+                <div class="mt-4 p-4 rounded bg-emerald-950/40 border border-emerald-500/30 text-sm sm:text-base text-slate-200 leading-relaxed">
+                    <p id="res-motivation" class="font-medium">
+                        Luar biasa! Pemahamanmu tentang konsep Gaya dan Hukum Newton sangat mantap. Terus tingkatkan semangat belajarmu!
+                    </p>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <button id="btn-result-action" class="ml-btn-gold w-full py-3.5 mt-6 font-gaming font-black text-lg tracking-widest uppercase cursor-pointer flex items-center justify-center space-x-2">
+                    <span id="btn-result-text">LANJUT LEVEL 2</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL GAGAL / STRICT MODE -->
+    <div id="modal-fail" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="ml-panel border-2 border-red-500 max-w-sm w-full p-6 text-center shadow-[0_0_40px_rgba(239,68,68,0.5)] fade-in">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-red-950 border-2 border-red-500 flex items-center justify-center">
+                <i class="fas fa-skull-crossbones text-3xl text-red-400"></i>
+            </div>
+            <h3 class="font-gaming text-2xl font-black text-red-400 uppercase tracking-wider">DEFEAT!</h3>
+            <p id="fail-reason" class="text-slate-300 text-sm mt-1">Jawaban kamu kurang tepat.</p>
+            <div class="my-4 py-3 px-2 bg-red-950/60 border border-red-500/40 rounded">
+                <p class="font-gaming text-lg font-bold text-amber-300">
+                    Silakan mengulang dari awal
+                </p>
+            </div>
+            <button id="btn-fail-ok" class="ml-btn-gold w-full py-3 font-gaming font-bold uppercase tracking-wider cursor-pointer">
+                KEMBALI KE MENU AWAL
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER TETAP: Wajib tampil di semua halaman/slide -->
+    <footer class="relative z-20 w-full px-4 sm:px-6 py-2.5 flex items-center justify-between border-t border-amber-500/20 bg-slate-950/50 backdrop-blur-md">
+        <!-- Kiri Bawah: SMP 2 -->
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-school text-amber-400 text-sm"></i>
+            <span class="font-gaming text-xs sm:text-sm font-bold tracking-widest text-amber-300">
+                SMP 2
+            </span>
+        </div>
+
+        <!-- Kanan Bawah: Credit -->
+        <div class="text-[11px] sm:text-xs text-slate-400 font-medium">
+            Game Edukasi IPA &bull; Gaya & Hukum Newton
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // BANK SOAL (LEVEL 1: 15 SOAL, LEVEL 2: 5 SOAL, LEVEL 3: 5 SOAL)
+        // ============================================================
+        const quizData = {
+            1: {
+                title: "LEVEL 1: CERPEN IPA",
+                timeLimit: 30,
+                themeClass: "theme-level-1",
+                badgeColor: "bg-cyan-500/20 border-cyan-400 text-cyan-300",
+                questions: [
+                    {
+                        story: "Pagi itu Rina membantu ibunya mendorong meja belajar yang cukup berat di dalam kamar. Meja tersebut awalnya diam, lalu perlahan bergeser ke dekat jendela.",
+                        q: "Berdasarkan cerita di atas, dorongan yang diberikan Rina sehingga meja dapat berpindah tempat disebut...",
+                        options: ["Energi", "Gaya", "Usaha", "Daya", "Tekanan"],
+                        answer: 1
+                    },
+                    {
+                        story: "Andi bermain sepeda bersama teman-temannya. Saat melihat seekor kucing melintas di depan, Andi segera menarik tuas rem hingga sepedanya berhenti.",
+                        q: "Peristiwa pengereman sepeda menunjukkan bahwa gaya dapat mengubah...",
+                        options: ["Wujud benda", "Massa benda", "Benda bergerak menjadi diam", "Warna benda", "Suhu benda"],
+                        answer: 2
+                    },
+                    {
+                        story: "Di lapangan sekolah, Budi menendang bola sepak yang diam ke arah gawang. Saat bola hampir masuk, penjaga gawang menepisnya sehingga bola berbelok ke samping.",
+                        q: "Tindakan penjaga gawang menepis bola membuktikan bahwa gaya dapat...",
+                        options: ["Mengubah arah gerak benda", "Memperbesar massa bola", "Menghilangkan berat bola", "Membuat bola menjadi cair", "Menambah gaya gravitasi"],
+                        answer: 0
+                    },
+                    {
+                        story: "Siti sedang membuat kerajinan vas bunga dari tanah liat. Ia menekan dan membentuk tanah liat tersebut menggunakan kedua tangannya hingga berbentuk indah.",
+                        q: "Pada kegiatan Siti, gaya otot yang diberikan menyebabkan perubahan...",
+                        options: ["Arah gerak benda", "Kecepatan benda", "Bentuk benda", "Jenis zat benda", "Volume udara"],
+                        answer: 2
+                    },
+                    {
+                        story: "Sebuah apel matang tiba-tiba lepas dari tangkainya di pohon yang tinggi. Apel itu jatuh lurus ke bawah menuju permukaan tanah.",
+                        q: "Gaya yang menyebabkan buah apel jatuh ke arah bumi disebut...",
+                        options: ["Gaya pegas", "Gaya magnet", "Gaya gesek", "Gaya gravitasi", "Gaya listrik"],
+                        answer: 3
+                    },
+                    {
+                        story: "Dina naik bus kota menuju sekolah. Ketika bus melaju kencang lalu tiba-tiba direm mendadak oleh sopir, tubuh Dina terdorong ke depan.",
+                        q: "Peristiwa tubuh Dina terdorong ke depan saat bus direm mendadak merupakan contoh penerapan...",
+                        options: ["Hukum I Newton", "Hukum II Newton", "Hukum III Newton", "Hukum Pascal", "Hukum Archimedes"],
+                        answer: 0
+                    },
+                    {
+                        story: "Dalam pelajaran IPA, Pak Guru menjelaskan sifat benda yang selalu ingin mempertahankan keadaannya (diam tetap diam, bergerak tetap bergerak).",
+                        q: "Sifat benda tersebut dalam Hukum I Newton dikenal dengan istilah...",
+                        options: ["Elastisitas", "Inersia (Kelembaman)", "Kinetika", "Gravitasi", "Akselerasi"],
+                        answer: 1
+                    },
+                    {
+                        story: "Eko mendorong dua buah kotak yang sama ukurannya, satu kosong dan satu penuh buku. Kotak yang penuh buku terasa lebih sulit dipercepat geraknya.",
+                        q: "Hal ini sesuai dengan Hukum II Newton yang menyatakan bahwa percepatan berbanding terbalik dengan...",
+                        options: ["Gaya", "Kecepatan", "Massa benda", "Waktu", "Jarak tempuh"],
+                        answer: 2
+                    },
+                    {
+                        story: "Saat berenang di kolam, kaki Dodi mendorong air ke arah belakang. Akibatnya, tubuh Dodi justru meluncur maju ke arah depan.",
+                        q: "Peristiwa ini merupakan penerapan dari...",
+                        options: ["Hukum I Newton", "Hukum II Newton", "Hukum III Newton", "Gaya gesek statis", "Gaya magnet"],
+                        answer: 2
+                    },
+                    {
+                        story: "Fajar memanah sebuah target di lapangan. Ketika tali busur ditarik lalu dilepaskan, anak panah melesat cepat ke depan.",
+                        q: "Gaya utama yang melontarkan anak panah dari busur adalah...",
+                        options: ["Gaya pegas", "Gaya gravitasi", "Gaya listrik", "Gaya magnet", "Gaya gesek"],
+                        answer: 0
+                    },
+                    {
+                        story: "Di musim hujan, lantai keramik di teras rumah Tono menjadi licin. Ibu segera menaruh keset karet agar orang yang lewat tidak mudah terpeleset.",
+                        q: "Keset karet berfungsi untuk memperbesar...",
+                        options: ["Gaya dorong", "Gaya gesek", "Gaya berat", "Gaya gravitasi", "Gaya otot"],
+                        answer: 1
+                    },
+                    {
+                        story: "Raka mendekatkan sebuah magnet batang ke dekat tumpukan klip kertas yang terbuat dari besi. Klip kertas langsung menempel pada ujung magnet.",
+                        q: "Gaya magnet yang bekerja pada klip kertas termasuk jenis...",
+                        options: ["Gaya sentuh", "Gaya tak sentuh", "Gaya otot", "Gaya gesek", "Gaya normal"],
+                        answer: 1
+                    },
+                    {
+                        story: "Dalam laboratorium, siswa mengukur besarnya gaya tarik pada sebuah balok menggunakan sebuah alat ukur khusus yang memiliki pegas di dalamnya.",
+                        q: "Alat yang digunakan untuk mengukur besar kecilnya gaya adalah...",
+                        options: ["Termometer", "Barometer", "Dinamometer (Neraca pegas)", "Speedometer", "Amperemeter"],
+                        answer: 2
+                    },
+                    {
+                        story: "Sebuah buku IPA tergeletak diam di atas meja guru. Buku tersebut tidak jatuh menembus meja maupun melayang ke atas.",
+                        q: "Satuan internasional (SI) untuk menyatakan besar gaya yang bekerja pada buku tersebut adalah...",
+                        options: ["Kilogram (kg)", "Meter (m)", "Sekon (s)", "Newton (N)", "Joule (J)"],
+                        answer: 3
+                    },
+                    {
+                        story: "Ketika sebuah roket meluncur ke angkasa, mesin roket menyemburkan gas panas ke arah bawah dengan sangat kuat sehingga roket terdorong ke atas.",
+                        q: "Pernyataan yang paling tepat menggambarkan pasangan gaya aksi-reaksi adalah...",
+                        options: [
+                            "Besarnya sama dan searah",
+                            "Besarnya sama dan berlawanan arah",
+                            "Aksi selalu lebih besar dari reaksi",
+                            "Bekerja pada satu benda yang sama",
+                            "Hanya terjadi di luar angkasa"
+                        ],
+                        answer: 1
+                    }
+                ]
+            },
+            2: {
+                title: "LEVEL 2: ANALISIS",
+                timeLimit: 25,
+                themeClass: "theme-level-2",
+                badgeColor: "bg-purple-500/20 border-purple-400 text-purple-300",
+                questions: [
+                    {
+                        story: "Tiga orang siswa bermain tarik tambang. Tim A (Dito & Rani) menarik ke kiri dengan gaya masing-masing 40 N dan 35 N. Tim B (Bima) menarik ke kanan dengan gaya 90 N.",
+                        q: "Analisislah resultan gaya yang terjadi dan ke arah mana tali akan bergerak!",
+                        options: [
+                            "15 N ke arah kanan (Tim B)",
+                            "15 N ke arah kiri (Tim A)",
+                            "165 N ke arah kanan (Tim B)",
+                            "5 N ke arah kiri (Tim A)",
+                            "0 N (Tali diam seimbang)"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        story: "Dua buah kotak A (massa 2 kg) dan B (massa 6 kg) didorong di atas lantai licin menggunakan besar gaya dorong yang sama persis, yaitu 24 N.",
+                        q: "Manakah analisis percepatan yang paling tepat berdasarkan Hukum II Newton?",
+                        options: [
+                            "Percepatan kotak A sama dengan kotak B",
+                            "Percepatan kotak B tiga kali lebih besar dari kotak A",
+                            "Percepatan kotak A tiga kali lebih besar dari kotak B",
+                            "Kotak A dan B tidak mengalami percepatan",
+                            "Gaya tidak memengaruhi percepatan benda"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        story: "Sebuah mobil yang sedang melaju di jalan tol memiliki kecepatan tetap (konstan) 80 km/jam pada lintasan yang lurus dan datar.",
+                        q: "Berdasarkan Hukum I Newton, pernyataan analisis yang benar tentang resultan gaya pada mobil adalah...",
+                        options: [
+                            "Resultan gaya lebih besar dari nol ke arah depan",
+                            "Resultan gaya lebih kecil dari nol",
+                            "Resultan gaya sama dengan nol (ΣF = 0)",
+                            "Gaya dorong mesin lebih besar daripada gaya gesek",
+                            "Gaya gravitasi menjadi nol"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        story: "Seorang siswa mencoba mendorong dinding beton kelas sekuat tenaga selama 1 menit, namun dinding tetap tidak bergerak sama sekali.",
+                        q: "Analisislah hubungan peristiwa tersebut dengan Hukum III Newton!",
+                        options: [
+                            "Dinding tidak memberikan gaya reaksi karena benda mati",
+                            "Gaya aksi siswa lebih kecil dari massa dinding",
+                            "Dinding memberikan gaya reaksi yang sama besar dan berlawanan arah",
+                            "Tidak ada gaya yang bekerja pada dinding",
+                            "Peristiwa ini melanggar Hukum III Newton"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        story: "Di permukaan yang sangat licin (es), sebuah bola menggelinding jauh lebih lama dibandingkan saat bola digelindingkan di atas lapangan berumput dengan dorongan awal yang sama.",
+                        q: "Faktor utama yang menyebabkan perbedaan jarak tempuh bola tersebut adalah...",
+                        options: [
+                            "Massa bola berubah saat di atas es",
+                            "Gaya gesek pada es jauh lebih kecil daripada di rumput",
+                            "Gaya gravitasi di rumput lebih besar daripada di es",
+                            "Bola kehilangan sifat inersianya di rumput",
+                            "Kelembaman bola bertambah saat di atas es"
+                        ],
+                        answer: 1
+                    }
+                ]
+            },
+            3: {
+                title: "LEVEL 3: PENERAPAN",
+                timeLimit: 20,
+                themeClass: "theme-level-3",
+                badgeColor: "bg-red-500/20 border-red-400 text-red-300",
+                questions: [
+                    {
+                        story: "Sebuah balok bermassa 5 kg didorong di atas lantai licin sehingga mengalami percepatan sebesar 4 m/s².",
+                        q: "Hitunglah besar gaya dorong (F) yang diberikan pada balok tersebut! (Rumus: F = m × a)",
+                        options: ["9 N", "15 N", "20 N", "25 N", "40 N"],
+                        answer: 2
+                    },
+                    {
+                        story: "Gaya sebesar 30 N bekerja pada sebuah benda bermassa 6 kg yang mula-mula diam di atas bidang datar licin.",
+                        q: "Berapakah percepatan (a) yang dialami oleh benda tersebut? (Rumus: a = F / m)",
+                        options: ["3 m/s²", "5 m/s²", "6 m/s²", "10 m/s²", "18 m/s²"],
+                        answer: 1
+                    },
+                    {
+                        story: "Sebuah troli belanja didorong dengan gaya total 45 N dan mengalami percepatan sebesar 3 m/s².",
+                        q: "Berapakah massa (m) troli beserta isinya tersebut? (Rumus: m = F / a)",
+                        options: ["12 kg", "15 kg", "18 kg", "20 kg", "135 kg"],
+                        answer: 1
+                    },
+                    {
+                        story: "Sebuah benda memiliki massa 4 kg di suatu tempat dengan percepatan gravitasi bumi g = 10 m/s².",
+                        q: "Hitunglah besar gaya berat (w) benda tersebut! (Rumus: w = m × g)",
+                        options: ["4 N", "14 N", "20 N", "40 N", "400 N"],
+                        answer: 3
+                    },
+                    {
+                        story: "Dua buah gaya bekerja pada sebuah meja: F1 = 50 N ke kanan dan F2 = 20 N ke kiri. Massa meja tersebut adalah 10 kg.",
+                        q: "Berapakah percepatan yang dialami oleh meja tersebut?",
+                        options: ["2 m/s² ke kanan", "3 m/s² ke kanan", "3 m/s² ke kiri", "7 m/s² ke kanan", "30 m/s² ke kanan"],
+                        answer: 1
+                    }
+                ]
+            }
+        };
+
+        // ============================================================
+        // STATE PERMAINAN
+        // ============================================================
+        let player = { name: "", className: "" };
+        let currentLevel = 1;
+        let currentQuestionIndex = 0;
+        let userAnswers = []; // Menyimpan indeks jawaban yang dipilih per soal
+        let correctCount = 0;
+        let timerInterval = null;
+        let timeLeft = 30;
+        let isGameOver = false;
+
+        // Referensi Elemen DOM
+        const body = document.body;
+        const screenLogin = document.getElementById("screen-login");
+        const screenQuiz = document.getElementById("screen-quiz");
+        const screenResult = document.getElementById("screen-result");
+        const modalFail = document.getElementById("modal-fail");
+
+        const headerPlayerInfo = document.getElementById("header-player-info");
+        const headerSpacer = document.getElementById("header-spacer");
+        const hdrName = document.getElementById("hdr-name");
+        const hdrClass = document.getElementById("hdr-class");
+
+        const loginForm = document.getElementById("login-form");
+        const inputUser = document.getElementById("input-user");
+        const inputPassword = document.getElementById("input-password");
+        const loginError = document.getElementById("login-error");
+
+        const badgeLevel = document.getElementById("badge-level");
+        const badgeProgress = document.getElementById("badge-progress");
+        const progressBar = document.getElementById("progress-bar");
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+
+        const storyContainer = document.getElementById("question-story-container");
+        const storyText = document.getElementById("question-story");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const statusAnswered = document.getElementById("status-answered");
+
+        const btnBack = document.getElementById("btn-back");
+        const btnNext = document.getElementById("btn-next");
+
+        const resultTitle = document.getElementById("result-title");
+        const resultSubtitle = document.getElementById("result-subtitle");
+        const resName = document.getElementById("res-name");
+        const resClass = document.getElementById("res-class");
+        const resCorrect = document.getElementById("res-correct");
+        const resScore = document.getElementById("res-score");
+        const resMotivation = document.getElementById("res-motivation");
+        const btnResultAction = document.getElementById("btn-result-action");
+        const btnResultText = document.getElementById("btn-result-text");
+
+        const failReason = document.getElementById("fail-reason");
+        const btnFailOk = document.getElementById("btn-fail-ok");
+
+        // ============================================================
+        // FUNGSI GANTI TEMA LATAR & LAYAR
+        // ============================================================
+        function setTheme(themeClass) {
+            body.classList.remove("theme-login", "theme-level-1", "theme-level-2", "theme-level-3", "theme-end");
+            body.classList.add(themeClass);
+        }
+
+        function showScreen(screen) {
+            screenLogin.classList.add("hidden");
+            screenQuiz.classList.add("hidden");
+            screenResult.classList.add("hidden");
+            screen.classList.remove("hidden");
+        }
+
+        // ============================================================
+        // 1. LOGIKA LOGIN
+        // ============================================================
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nameVal = inputUser.value.trim();
+            const classVal = inputPassword.value.trim();
+
+            if (!nameVal || !classVal) {
+                loginError.classList.remove("hidden");
+                return;
+            }
+
+            loginError.classList.add("hidden");
+            player.name = nameVal;
+            player.className = classVal;
+
+            // Tampilkan nama & kelas di header
+            hdrName.textContent = player.name;
+            hdrClass.textContent = player.className;
+            headerPlayerInfo.classList.remove("hidden");
+            headerSpacer.classList.add("hidden");
+
+            // Mulai dari Level 1
+            startLevel(1);
+        });
+
+        // ============================================================
+        // 2. LOGIKA LEVEL & SOAL
+        // ============================================================
+        function startLevel(level) {
+            currentLevel = level;
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            isGameOver = false;
+            const lvlData = quizData[level];
+            userAnswers = new Array(lvlData.questions.length).fill(null);
+
+            setTheme(lvlData.themeClass);
+            badgeLevel.textContent = lvlData.title;
+            badgeLevel.className = `font-gaming text-xs sm:text-sm font-bold px-3 py-1.5 rounded border uppercase tracking-wider shadow ${lvlData.badgeColor}`;
+
+            showScreen(screenQuiz);
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const lvlData = quizData[currentLevel];
+            const totalQ = lvlData.questions.length;
+            const qObj = lvlData.questions[currentQuestionIndex];
+
+            // Update Progres
+            badgeProgress.textContent = `SOAL ${currentQuestionIndex + 1} / ${totalQ}`;
+            const pct = ((currentQuestionIndex + 1) / totalQ) * 100;
+            progressBar.style.width = `${pct}%`;
+
+            // Tampilkan cerpen/kasus jika ada
+            if (qObj.story) {
+                storyContainer.classList.remove("hidden");
+                storyText.textContent = qObj.story;
+            } else {
+                storyContainer.classList.add("hidden");
+            }
+
+            // Tampilkan Pertanyaan
+            questionText.textContent = qObj.q;
+
+            // Render 5 Opsi (A, B, C, D, E)
+            const letters = ["A", "B", "C", "D", "E"];
+            optionsContainer.innerHTML = "";
+
+            const savedAnswer = userAnswers[currentQuestionIndex];
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "ml-option w-full text-left px-4 py-3 flex items-center space-x-3 cursor-pointer";
+
+                // Jika soal ini sudah dijawab sebelumnya
+                if (savedAnswer !== null) {
+                    btn.classList.add("option-disabled");
+                    btn.disabled = true;
+                    if (idx === qObj.answer) {
+                        btn.classList.add("option-correct");
+                    }
+                }
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 flex-shrink-0 rounded bg-slate-950/80 border border-amber-500/40 font-gaming font-bold text-amber-400 flex items-center justify-center text-sm">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-slate-100">${optText}</span>
+                `;
+
+                if (savedAnswer === null) {
+                    btn.addEventListener("click", () => handleAnswer(idx, btn));
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Status Navigasi BACK & NEXT
+            btnBack.disabled = (currentQuestionIndex === 0);
+
+            if (savedAnswer !== null) {
+                stopTimer();
+                statusAnswered.innerHTML = `<span class="text-emerald-400"><i class="fas fa-check-circle mr-1"></i> Jawaban Benar!</span>`;
+                btnNext.disabled = false;
+                if (currentQuestionIndex === totalQ - 1) {
+                    btnNext.innerHTML = `<span>LIHAT HASIL</span> <i class="fas fa-trophy"></i>`;
+                } else {
+                    btnNext.innerHTML = `<span>NEXT</span> <i class="fas fa-chevron-right"></i>`;
+                }
+            } else {
+                statusAnswered.textContent = "Pilih jawaban terbaikmu!";
+                btnNext.disabled = true; // Wajib menjawab sebelum lanjut
+                btnNext.innerHTML = `<span>NEXT</span> <i class="fas fa-chevron-right"></i>`;
+                startTimer(lvlData.timeLimit);
+            }
+        }
+
+        // ============================================================
+        // 3. PENANGANAN JAWABAN (STRICT MODE)
+        // ============================================================
+        function handleAnswer(selectedIndex, clickedBtn) {
+            if (isGameOver) return;
+            stopTimer();
+
+            const lvlData = quizData[currentLevel];
+            const qObj = lvlData.questions[currentQuestionIndex];
+            const allBtns = optionsContainer.querySelectorAll("button");
+
+            // Kunci semua tombol
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.add("option-disabled");
+            });
+
+            if (selectedIndex === qObj.answer) {
+                // Jawaban BENAR
+                clickedBtn.classList.add("option-correct");
+                userAnswers[currentQuestionIndex] = selectedIndex;
+                correctCount++;
+                statusAnswered.innerHTML = `<span class="text-emerald-400"><i class="fas fa-check-circle mr-1"></i> Benar! Mantap!</span>`;
+                btnNext.disabled = false;
+
+                if (currentQuestionIndex === lvlData.questions.length - 1) {
+                    btnNext.innerHTML = `<span>LIHAT HASIL</span> <i class="fas fa-trophy"></i>`;
+                }
+            } else {
+                // Jawaban SALAH -> Strict Mode: Kembali ke menu awal
+                clickedBtn.classList.add("option-wrong");
+                isGameOver = true;
+                setTimeout(() => {
+                    triggerFail("Jawaban kamu kurang tepat!");
+                }, 450);
+            }
+        }
+
+        // ============================================================
+        // 4. NAVIGASI BACK & NEXT
+        // ============================================================
+        btnBack.addEventListener("click", () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        });
+
+        btnNext.addEventListener("click", () => {
+            const lvlData = quizData[currentLevel];
+            if (currentQuestionIndex < lvlData.questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                // Selesai semua soal di level ini
+                showLevelResult();
+            }
+        });
+
+        // ============================================================
+        // 5. TIMER HITUNG MUNDUR
+        // ============================================================
+        function startTimer(seconds) {
+            stopTimer();
+            timeLeft = seconds;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    isGameOver = true;
+                    triggerFail("Waktu pengerjaan soal telah habis!");
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerBox.classList.remove("timer-danger");
+        }
+
+        function updateTimerUI() {
+            timerText.textContent = timeLeft;
+            if (timeLeft <= 7) {
+                timerBox.classList.add("timer-danger");
+            } else {
+                timerBox.classList.remove("timer-danger");
+            }
+        }
+
+        // ============================================================
+        // 6. MODAL GAGAL & RESET KE LOGIN
+        // ============================================================
+        function triggerFail(reasonText) {
+            stopTimer();
+            failReason.textContent = reasonText;
+            modalFail.classList.remove("hidden");
+        }
+
+        btnFailOk.addEventListener("click", () => {
+            modalFail.classList.add("hidden");
+            resetToLogin();
+        });
+
+        function resetToLogin() {
+            stopTimer();
+            isGameOver = false;
+            currentLevel = 1;
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            headerPlayerInfo.classList.add("hidden");
+            headerSpacer.classList.remove("hidden");
+            setTheme("theme-login");
+            showScreen(screenLogin);
+        }
+
+        // ============================================================
+        // 7. LAYAR APRESIASI / HASIL AKHIR
+        // ============================================================
+        function showLevelResult() {
+            stopTimer();
+            setTheme("theme-end");
+            const lvlData = quizData[currentLevel];
+            const totalQ = lvlData.questions.length;
+            const score = Math.round((correctCount / totalQ) * 100);
+
+            resName.textContent = player.name;
+            resClass.textContent = player.className;
+            resCorrect.textContent = `${correctCount} / ${totalQ}`;
+            resScore.textContent = score;
+
+            if (currentLevel === 1) {
+                resultTitle.textContent = "LEVEL 1 CLEARED!";
+                resultSubtitle.textContent = "Luar biasa! Kamu telah menguasai materi cerpen IPA.";
+                resMotivation.textContent = `Hebat sekali, ${player.name}! Kamu berhasil menyelesaikan semua ${totalQ} soal Cerpen IPA Gaya dan Hukum Newton dengan sempurna. Jangan cepat puas, ayo uji kemampuan analisis kamu di Level 2!`;
+                btnResultText.textContent = "LANJUT LEVEL 2";
+                btnResultAction.onclick = () => startLevel(2);
+            } else if (currentLevel === 2) {
+                resultTitle.textContent = "LEVEL 2 CLEARED!";
+                resultSubtitle.textContent = "Mantap! Kemampuan analisismu sangat tajam.";
+                resMotivation.textContent = `Keren banget, ${player.name}! Semua ${totalQ} soal analisis Gaya dan Hukum Newton berhasil kamu taklukkan. Tinggal satu langkah lagi menuju gelar Master IPA. Tetap fokus di Level 3!`;
+                btnResultText.textContent = "LANJUT LEVEL 3";
+                btnResultAction.onclick = () => startLevel(3);
+            } else {
+                resultTitle.textContent = "SAVAGE! CHAMPION!";
+                resultSubtitle.textContent = "Selamat! Kamu telah menamatkan seluruh level!";
+                resMotivation.textContent = `Apresiasi tertinggi untuk ${player.name} (${player.className})! Kamu berhasil menaklukkan Level 1, Level 2, dan Level 3 dengan skor sempurna ${score}. Terus semangat belajar IPA dan jadilah generasi berprestasi di SMP 2!`;
+                btnResultText.textContent = "MAIN LAGI";
+                btnResultAction.onclick = () => resetToLogin();
+            }
+
+            showScreen(screenResult);
+        }
+    </script>
+</body>
+</html>
